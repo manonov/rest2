@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Салат «Цезарь» — Ресторан "Вкусный Уголок"</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f1ea;
+            color: #333;
+        }
+        header {
+            background-color: #8b0000;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 36px;
+        }
+        nav {
+            background-color: #2c2c2c;
+            text-align: center;
+            padding: 12px;
+        }
+        nav a {
+            color: white;
+            margin: 0 20px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        nav a.active {
+            color: #ffcc00;
+            text-decoration: underline;
+        }
+        .container {
+            width: 80%;
+            max-width: 900px;
+            margin: 25px auto;
+            background-color: white;
+            padding: 25px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        h2 {
+            color: #8b0000;
+            border-bottom: 2px solid #8b0000;
+            padding-bottom: 8px;
+            margin-top: 25px;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #8b0000;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        .dish-link {
+            color: #8b0000;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+        footer {
+            background-color: #2c2c2c;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+
+        .dish-hero { width: 100%; max-height: 380px; object-fit: cover; border-radius: 8px; margin-top: 10px; }
+        .info-box { background-color: #fdf8f8; border: 1px solid #e0c8c8; padding: 15px; border-radius: 6px; margin: 15px 0; }
+        .price-tag { font-size: 22px; color: #8b0000; font-weight: bold; }
+        .back-btn { display: inline-block; background-color: #333; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin-right: 10px; margin-top: 15px; }
+    </style>
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <header>
+        <h1>Ресторан "Вкусный Уголок"</h1>
+        <p>Подробное описание блюда</p>
+    </header>
+    <nav>
+        <a href="index.html">Главная и Меню</a>
+        <a href="booking.html">Бронь столика и Акции</a>
+    </nav>
+    <div class="container">
+        <h2>Салат «Цезарь»</h2>
+        <img src="https://images.unsplash.com/photo-1550304943-4f24f54ddde9?w=800&q=80" alt="Салат «Цезарь»" class="dish-hero">
+        <div class="info-box">
+            <p class="price-tag">Цена: 38смн.</p>
+            <p><strong>Вес / объем порции:</strong> 280 г | <strong>Калорийность:</strong> 410 ккал</p>
+        </div>
+        <h3>Описание блюда</h3>
+        <p>Легендарный салат с сочной обжаренной куриной грудкой, хрустящими листьями салата романо, томатами черри, чесночными гренками, тертым пармезаном и нашей фирменной заправкой.</p>
+        <h3>Состав (ингредиенты):</h3>
+        <ul>
+                <li>Куриная грудка гриль</li>
+                <li>Салат романо</li>
+                <li>Томаты черри</li>
+                <li>Пшеничные сухарики</li>
+                <li>Сыр пармезан</li>
+                <li>Фирменный соус</li>
+        </ul>
+        <a href="index.html" class="back-btn">&larr; Вернуться в меню</a>
+        <a href="booking.html" class="btn">Забронировать столик</a>
+    </div>
+    <footer><p>&copy; 2026 Ресторан "Вкусный Уголок". Все права защищены.</p></footer>
+</body>
+</html>

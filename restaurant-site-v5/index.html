@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ресторан "Вкусный Уголок" — Главная</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-content">
+            <p class="eyebrow">Домашняя кухня · с 10:00 до 23:00</p>
+            <h1>Ресторан "Вкусный Уголок"</h1>
+            <p>Уютная атмосфера, свежие продукты и блюда, которые хочется попробовать снова</p>
+            <a href="#menu" class="hero-button">Смотреть меню</a>
+        </div>
+    </header>
+    <nav>
+        <a href="index.html" class="active">Главная и Меню</a>
+        <a href="booking.html">Бронь столика и Акции</a>
+    </nav>
+    <div class="container">
+        <section>
+            <h2>О нашем ресторане</h2>
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&q=80" alt="Интерьер ресторана" class="banner-img">
+            <p>Добро пожаловать в ресторан <strong>"Вкусный Уголок"</strong>! Мы готовим вкусную еду из самых свежих продуктов уже более 10 лет. Приходите к нам всей семьей на обед или праздничный ужин!</p>
+        </section>
+        <section id="menu">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow dark">Популярное в этом сезоне</p>
+                    <h2>Наше Меню</h2>
+                </div>
+                <span class="menu-count">8 блюд</span>
+            </div>
+            <p class="hint-text">Нажмите на любое блюдо, чтобы узнать состав и подробное описание.</p>
+            <div class="menu-toolbar">
+                <label for="menu-search">Поиск по меню</label>
+                <input id="menu-search" type="search" placeholder="Название или ингредиент">
+            </div>
+            <table>
+                <tr><th>Фото</th><th>Блюдо</th><th>Краткое описание</th><th>Цена</th></tr>
+                <tr>
+                    <td><a href="dish-pizza.html"><img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800&q=80" alt="Пицца «Маргарита»" class="food-img"></a></td>
+                    <td><a href="dish-pizza.html" class="dish-link">Пицца «Маргарита»</a></td>
+                    <td>Спелые томаты, сыр моцарелла, свежий базилик</td>
+                    <td><strong>45смн.</strong></td>
+                </tr>
+                <tr>
+                    <td><a href="dish-pasta.html"><img src="https://images.unsplash.com/photo-1612874742237-6526221588e3?w=800&q=80" alt="Паста «Карбонара»" class="food-img"></a></td>
+                    <td><a href="dish-pasta.html" class="dish-link">Паста «Карбонара»</a></td>
+                    <td>Спагетти, обжаренный бекон, сливочный соус, пармезан</td>
+                    <td><strong>52смн.</strong></td>
+                </tr>
+                <tr>
+                    <td><a href="dish-caesar.html"><img src="https://images.unsplash.com/photo-1550304943-4f24f54ddde9?w=800&q=80" alt="Салат «Цезарь»" class="food-img"></a></td>
+                    <td><a href="dish-caesar.html" class="dish-link">Салат «Цезарь»</a></td>
+                    <td>Куриная грудка, листья салата, сухарики, фирменный соус</td>
+                    <td><strong>38смн.</strong></td>
+                </tr>
+                <tr>
+                    <td><a href="dish-lemonade.html"><img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=800&q=80" alt="Лимонад домашний" class="food-img"></a></td>
+                    <td><a href="dish-lemonade.html" class="dish-link">Лимонад домашний</a></td>
+                    <td>Свежий лимон, ароматная мята, прохладная вода</td>
+                    <td><strong>15смн.</strong></td>
+                </tr>
+                <tr>
+                    <td><a href="dish-steak.html"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80" alt="Стейк из говядины" class="food-img"></a></td>
+                    <td><a href="dish-steak.html" class="dish-link">Стейк из говядины</a></td>
+                    <td>Сочная говядина на гриле, овощи и перечный соус</td>
+                    <td><strong>89смн.</strong></td>
+                </tr>
+                <tr>
+                    <td><a href="dish-borsch.html"><img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=80" alt="Борщ домашний" class="food-img"></a></td>
+                    <td><a href="dish-borsch.html" class="dish-link">Борщ домашний</a></td>
+                    <td>Наваристый суп со свеклой, говядиной, сметаной и зеленью</td>
+                    <td><strong>34смн.</strong></td>
+                </tr>
+                <tr>
+                    <td><a href="dish-burger.html"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80" alt="Фирменный Бургер" class="food-img"></a></td>
+                    <td><a href="dish-burger.html" class="dish-link">Фирменный Бургер</a></td>
+                    <td>Бриошь, котлета из говядины, сыр чеддер, картофель фри</td>
+                    <td><strong>56смн.</strong></td>
+                </tr>
+                <tr>
+                    <td><a href="dish-cheesecake.html"><img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=800&q=80" alt="Чизкейк «Нью-Йорк»" class="food-img"></a></td>
+                    <td><a href="dish-cheesecake.html" class="dish-link">Чизкейк «Нью-Йорк»</a></td>
+                    <td>Нежный творожный десерт на песочной основе с ягодами</td>
+                    <td><strong>32смн.</strong></td>
+                </tr>
+            </table>
+            <a href="booking.html" class="btn">Забронировать столик онлайн &rarr;</a>
+        </section>
+        <section>
+            <h2>Наши Контакты</h2>
+            <div class="contacts-box">
+                <p><strong>Адрес:</strong> ул. Урунхочаев</p>
+                <p><strong>Телефон:</strong> +992 92 000 00 00</p>
+                <p><strong>Часы работы:</strong> Каждый день с 10:00 до 23:00</p>
+            </div>
+        </section>
+    </div>
+    <footer><p>&copy; 2026 Ресторан "Вкусный Уголок". Все права защищены.</p></footer>
+    <script>
+        const menuSearch = document.getElementById('menu-search');
+        const menuRows = Array.from(document.querySelectorAll('#menu table tr')).slice(1);
+
+        menuSearch.addEventListener('input', () => {
+            const query = menuSearch.value.trim().toLowerCase();
+            menuRows.forEach((row) => {
+                row.hidden = !row.textContent.toLowerCase().includes(query);
+            });
+        });
+        
+    </script>
+</body>
+</html>

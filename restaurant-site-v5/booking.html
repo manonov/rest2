@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ресторан "Вкусный Уголок" — Бронь и Акции</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f1ea;
+            color: #333;
+        }
+
+        header {
+            background-color: #8b0000;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 36px;
+        }
+
+        nav {
+            background-color: #2c2c2c;
+            text-align: center;
+            padding: 12px;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 20px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        nav a.active {
+            color: #ffcc00;
+            text-decoration: underline;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 900px;
+            margin: 25px auto;
+            background-color: white;
+            padding: 25px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        h2 {
+            color: #8b0000;
+            border-bottom: 2px solid #8b0000;
+            padding-bottom: 8px;
+            margin-top: 25px;
+        }
+
+        .promo-box {
+            background-color: #fff8e7;
+            border: 2px dashed #d48806;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        form {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 12px;
+            margin-bottom: 5px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        button {
+            background-color: #8b0000;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        footer {
+            background-color: #2c2c2c;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+    </style>
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+    <header>
+        <h1>Ресторан "Вкусный Уголок"</h1>
+        <p>Бронирование столиков и специальные предложения</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Главная и Меню</a>
+        <a href="booking.html" class="active">Бронь столика и Акции</a>
+    </nav>
+
+    <div class="container">
+
+        <section>
+            <h2>Наши Акции</h2>
+            <div class="promo-box">
+                <h3>Скидка 20% в День Рождения!</h3>
+                <p>Празднуйте День Рождения в нашем ресторане и получите скидку 20% на все меню и фирменный десерт в подарок от шеф-повара.</p>
+            </div>
+            <ul>
+                <li><strong>Счастливые часы:</strong> с 12:00 до 15:00 бизнес-ланч всего за 350 руб.</li>
+                <li><strong>Семейное воскресенье:</strong> каждому ребенку стакан домашнего лимонада бесплатно!</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Забронировать столик</h2>
+            <p>Заполните простую форму ниже, и мы подготовим для вас лучший столик:</p>
+
+            <form action="#" onsubmit="alert('Спасибо! Ваша заявка на бронь столика отправлена.'); return false;">
+                <label for="name">Ваше имя:</label>
+                <input type="text" id="name" name="name" placeholder="Например, Иван" required>
+
+                <label for="phone">Номер телефона:</label>
+                <input type="tel" id="phone" name="phone" placeholder="+7 (999) 000-00-00" required>
+
+                <label for="guests">Количество гостей:</label>
+                <select id="guests" name="guests">
+                    <option value="1">1 человек</option>
+                    <option value="2" selected>2 человека</option>
+                    <option value="4">3–4 человека</option>
+                    <option value="6">Большая компания (5+ человек)</option>
+                </select>
+
+                <label for="date">Дата и время:</label>
+                <input type="text" id="date" name="date" placeholder="Например, Пятница в 19:00" required>
+
+                <label for="comment">Пожелания (необязательно):</label>
+                <textarea id="comment" name="comment" rows="3" placeholder="Например, столик у окна"></textarea>
+
+                <button type="submit">Подтвердить бронь</button>
+            </form>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Ресторан "Вкусный Уголок". Все права защищены.</p>
+    </footer>
+
+</body>
+</html>
