@@ -8,111 +8,606 @@
     <link rel="stylesheet" href="responsive.css">
 </head>
 <body>
+    <div class="top-announcement">
+        <span>Счастливые часы: обед с 12:00 до 15:00</span>
+        <a href="booking.html">Посмотреть предложение →</a>
+    </div>
     <header class="hero">
         <div class="hero-content">
             <p class="eyebrow">Домашняя кухня · с 10:00 до 23:00</p>
             <h1>Ресторан "Вкусный Уголок"</h1>
             <p>Уютная атмосфера, свежие продукты и блюда, которые хочется попробовать снова</p>
-            <a href="#menu" class="hero-button">Смотреть меню</a>
+            <div class="hero-actions">
+                <a href="#menu" class="hero-button">Смотреть меню</a>
+                <a href="booking.html" class="hero-secondary">Забронировать столик</a>
+            </div>
         </div>
     </header>
     <nav>
         <a href="index.html" class="active">Главная и Меню</a>
+        <a href="about.html">О ресторане</a>
+        <a href="#order">Мой заказ (<span id="nav-order-count">0</span>)</a>
         <a href="booking.html">Бронь столика и Акции</a>
     </nav>
     <div class="container">
-        <section>
-            <h2>О нашем ресторане</h2>
-            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&q=80" alt="Интерьер ресторана" class="banner-img">
-            <p>Добро пожаловать в ресторан <strong>"Вкусный Уголок"</strong>! Мы готовим вкусную еду из самых свежих продуктов уже более 10 лет. Приходите к нам всей семьей на обед или праздничный ужин!</p>
+        <section class="about-section reveal">
+            <div class="about-copy">
+                <p class="eyebrow dark">История вкуса с душой</p>
+                <h2>О нашем ресторане</h2>
+                <p>Добро пожаловать в <strong>"Вкусный Уголок"</strong> — место, где домашние рецепты встречаются с современной кухней. Мы готовим из свежих продуктов и угощаем каждого гостя как дорогого друга.</p>
+                <div class="feature-list">
+                    <span>Свежие продукты</span>
+                    <span>Авторские рецепты</span>
+                    <span>Уютная атмосфера</span>
+                </div>
+                <a href="about.html" class="about-link">Узнать историю ресторана →</a>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&q=80" alt="Интерьер ресторана" class="banner-img">
+                <div class="experience-badge"><strong>10+</strong><span>лет вкуса</span></div>
+            </div>
         </section>
-        <section id="menu">
+        <section class="restaurant-stats reveal" aria-label="Преимущества ресторана">
+            <div><strong>14</strong><span>блюд в меню</span></div>
+            <div><strong>10 лет</strong><span>гостеприимства</span></div>
+            <div><strong>7 дней</strong><span>работаем без выходных</span></div>
+        </section>
+        <section id="menu" class="reveal">
             <div class="section-heading">
                 <div>
                     <p class="eyebrow dark">Популярное в этом сезоне</p>
                     <h2>Наше Меню</h2>
                 </div>
-                <span class="menu-count">8 блюд</span>
+                <span class="menu-count">14 блюд</span>
             </div>
-            <p class="hint-text">Нажмите на любое блюдо, чтобы узнать состав и подробное описание.</p>
+            <p class="hint-text">Откройте описание блюда или добавьте его в заказ — сумма пересчитается автоматически.</p>
             <div class="menu-toolbar">
-                <label for="menu-search">Поиск по меню</label>
-                <input id="menu-search" type="search" placeholder="Название или ингредиент">
+                <div class="search-wrap">
+                    <label for="menu-search">Поиск по меню</label>
+                    <input id="menu-search" type="search" placeholder="Название или ингредиент">
+                </div>
+                <div class="sort-wrap">
+                    <label for="menu-sort">Сортировка</label>
+                    <select id="menu-sort">
+                        <option value="default">По популярности</option>
+                        <option value="price-asc">Сначала дешёвые</option>
+                        <option value="price-desc">Сначала дорогие</option>
+                        <option value="name">По названию</option>
+                    </select>
+                </div>
+                <span id="menu-results" class="menu-results" aria-live="polite">Показаны все 14 блюд</span>
             </div>
-            <table>
-                <tr><th>Фото</th><th>Блюдо</th><th>Краткое описание</th><th>Цена</th></tr>
-                <tr>
+            <div class="category-filters" aria-label="Фильтр по категориям">
+                <button type="button" class="category-filter active" data-category="all">Все</button>
+                <button type="button" class="category-filter" data-category="main">Основные блюда</button>
+                <button type="button" class="category-filter" data-category="starter">Салаты и супы</button>
+                <button type="button" class="category-filter" data-category="drink">Напитки</button>
+                <button type="button" class="category-filter" data-category="dessert">Десерты</button>
+            </div>
+            <table class="menu-table">
+                <thead>
+                    <tr><th>Фото</th><th>Блюдо</th><th>Краткое описание</th><th>Цена</th><th>Заказ</th></tr>
+                </thead>
+                <tbody>
+                <tr data-name="Пицца «Маргарита»" data-price="45" data-category="main">
                     <td><a href="dish-pizza.html"><img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800&q=80" alt="Пицца «Маргарита»" class="food-img"></a></td>
-                    <td><a href="dish-pizza.html" class="dish-link">Пицца «Маргарита»</a></td>
+                    <td class="dish-name-cell"><a href="dish-pizza.html" class="dish-link">Пицца «Маргарита»</a><button type="button" class="favorite-button" aria-label="Добавить Пиццу «Маргарита» в избранное" title="В избранное">♡</button></td>
                     <td>Спелые томаты, сыр моцарелла, свежий базилик</td>
-                    <td><strong>45смн.</strong></td>
+                    <td><strong>45 сомони</strong></td>
+                    <td><button class="add-to-order" type="button">Добавить</button></td>
                 </tr>
-                <tr>
+                <tr data-name="Паста «Карбонара»" data-price="52" data-category="main">
                     <td><a href="dish-pasta.html"><img src="https://images.unsplash.com/photo-1612874742237-6526221588e3?w=800&q=80" alt="Паста «Карбонара»" class="food-img"></a></td>
-                    <td><a href="dish-pasta.html" class="dish-link">Паста «Карбонара»</a></td>
+                    <td class="dish-name-cell"><a href="dish-pasta.html" class="dish-link">Паста «Карбонара»</a><button type="button" class="favorite-button" aria-label="Добавить Пасту «Карбонара» в избранное" title="В избранное">♡</button></td>
                     <td>Спагетти, обжаренный бекон, сливочный соус, пармезан</td>
-                    <td><strong>52смн.</strong></td>
+                    <td><strong>52 сомони</strong></td>
+                    <td><button class="add-to-order" type="button">Добавить</button></td>
                 </tr>
-                <tr>
+                <tr data-name="Салат «Цезарь»" data-price="38" data-category="starter">
                     <td><a href="dish-caesar.html"><img src="https://images.unsplash.com/photo-1550304943-4f24f54ddde9?w=800&q=80" alt="Салат «Цезарь»" class="food-img"></a></td>
-                    <td><a href="dish-caesar.html" class="dish-link">Салат «Цезарь»</a></td>
+                    <td class="dish-name-cell"><a href="dish-caesar.html" class="dish-link">Салат «Цезарь»</a><button type="button" class="favorite-button" aria-label="Добавить Салат «Цезарь» в избранное" title="В избранное">♡</button></td>
                     <td>Куриная грудка, листья салата, сухарики, фирменный соус</td>
-                    <td><strong>38смн.</strong></td>
+                    <td><strong>38 сомони</strong></td>
+                    <td><button class="add-to-order" type="button">Добавить</button></td>
                 </tr>
-                <tr>
+                <tr data-name="Лимонад домашний" data-price="15" data-category="drink">
                     <td><a href="dish-lemonade.html"><img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=800&q=80" alt="Лимонад домашний" class="food-img"></a></td>
-                    <td><a href="dish-lemonade.html" class="dish-link">Лимонад домашний</a></td>
+                    <td class="dish-name-cell"><a href="dish-lemonade.html" class="dish-link">Лимонад домашний</a><button type="button" class="favorite-button" aria-label="Добавить Лимонад в избранное" title="В избранное">♡</button></td>
                     <td>Свежий лимон, ароматная мята, прохладная вода</td>
-                    <td><strong>15смн.</strong></td>
+                    <td><strong>15 сомони</strong></td>
+                    <td><button class="add-to-order" type="button">Добавить</button></td>
                 </tr>
-                <tr>
+                <tr data-name="Стейк из говядины" data-price="89" data-category="main">
                     <td><a href="dish-steak.html"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80" alt="Стейк из говядины" class="food-img"></a></td>
-                    <td><a href="dish-steak.html" class="dish-link">Стейк из говядины</a></td>
+                    <td class="dish-name-cell"><a href="dish-steak.html" class="dish-link">Стейк из говядины</a><button type="button" class="favorite-button" aria-label="Добавить Стейк в избранное" title="В избранное">♡</button></td>
                     <td>Сочная говядина на гриле, овощи и перечный соус</td>
-                    <td><strong>89смн.</strong></td>
+                    <td><strong>89 сомони</strong></td>
+                    <td><button class="add-to-order" type="button">Добавить</button></td>
                 </tr>
-                <tr>
+                <tr data-name="Борщ домашний" data-price="34" data-category="starter">
                     <td><a href="dish-borsch.html"><img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=80" alt="Борщ домашний" class="food-img"></a></td>
-                    <td><a href="dish-borsch.html" class="dish-link">Борщ домашний</a></td>
+                    <td class="dish-name-cell"><a href="dish-borsch.html" class="dish-link">Борщ домашний</a><button type="button" class="favorite-button" aria-label="Добавить Борщ в избранное" title="В избранное">♡</button></td>
                     <td>Наваристый суп со свеклой, говядиной, сметаной и зеленью</td>
-                    <td><strong>34смн.</strong></td>
+                    <td><strong>34 сомони</strong></td>
+                    <td><button class="add-to-order" type="button">Добавить</button></td>
                 </tr>
-                <tr>
+                <tr data-name="Фирменный Бургер" data-price="56" data-category="main">
                     <td><a href="dish-burger.html"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80" alt="Фирменный Бургер" class="food-img"></a></td>
-                    <td><a href="dish-burger.html" class="dish-link">Фирменный Бургер</a></td>
+                    <td class="dish-name-cell"><a href="dish-burger.html" class="dish-link">Фирменный Бургер</a><button type="button" class="favorite-button" aria-label="Добавить Бургер в избранное" title="В избранное">♡</button></td>
                     <td>Бриошь, котлета из говядины, сыр чеддер, картофель фри</td>
-                    <td><strong>56смн.</strong></td>
+                    <td><strong>56 сомони</strong></td>
+                    <td><button class="add-to-order" type="button">Добавить</button></td>
                 </tr>
-                <tr>
+                <tr data-name="Чизкейк «Нью-Йорк»" data-price="32" data-category="dessert">
                     <td><a href="dish-cheesecake.html"><img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=800&q=80" alt="Чизкейк «Нью-Йорк»" class="food-img"></a></td>
-                    <td><a href="dish-cheesecake.html" class="dish-link">Чизкейк «Нью-Йорк»</a></td>
+                    <td class="dish-name-cell"><a href="dish-cheesecake.html" class="dish-link">Чизкейк «Нью-Йорк»</a><button type="button" class="favorite-button" aria-label="Добавить Чизкейк в избранное" title="В избранное">♡</button></td>
                     <td>Нежный творожный десерт на песочной основе с ягодами</td>
-                    <td><strong>32смн.</strong></td>
+                    <td><strong>32 сомони</strong></td>
+                    <td><button class="add-to-order" type="button">Добавить</button></td>
                 </tr>
+                <tr data-name="Лагман с говядиной" data-price="48" data-category="main">
+                    <td><img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=800&q=80" alt="Лагман с говядиной" class="food-img"></td>
+                    <td class="dish-name-cell"><span class="dish-link">Лагман с говядиной</span><button type="button" class="favorite-button" aria-label="Добавить Лагман с говядиной в избранное" title="В избранное">♡</button></td>
+                    <td>Домашняя лапша, нежная говядина, овощи и пряный бульон</td>
+                    <td><strong>48 сомони</strong></td>
+                    <td><button class="add-to-order" type="button">Добавить</button></td>
+                </tr>
+                <tr data-name="Куриное филе на гриле" data-price="62" data-category="main">
+                    <td><img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=800&q=80" alt="Куриное филе на гриле" class="food-img"></td>
+                    <td class="dish-name-cell"><span class="dish-link">Куриное филе на гриле</span><button type="button" class="favorite-button" aria-label="Добавить куриное филе в избранное" title="В избранное">♡</button></td>
+                    <td>Сочное куриное филе, печёные овощи и соус песто</td>
+                    <td><strong>62 сомони</strong></td>
+                    <td><button class="add-to-order" type="button">Добавить</button></td>
+                </tr>
+                <tr data-name="Греческий салат" data-price="42" data-category="starter">
+                    <td><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800&q=80" alt="Греческий салат" class="food-img"></td>
+                    <td class="dish-name-cell"><span class="dish-link">Греческий салат</span><button type="button" class="favorite-button" aria-label="Добавить греческий салат в избранное" title="В избранное">♡</button></td>
+                    <td>Свежие овощи, сыр фета, маслины и оливковое масло</td>
+                    <td><strong>42 сомони</strong></td>
+                    <td><button class="add-to-order" type="button">Добавить</button></td>
+                </tr>
+                <tr data-name="Ягодный лимонад" data-price="18" data-category="drink">
+                    <td><img src="https://images.unsplash.com/photo-1497534446932-c925b458314e?w=800&q=80" alt="Ягодный лимонад" class="food-img"></td>
+                    <td class="dish-name-cell"><span class="dish-link">Ягодный лимонад</span><button type="button" class="favorite-button" aria-label="Добавить ягодный лимонад в избранное" title="В избранное">♡</button></td>
+                    <td>Лесные ягоды, лимон, мята и лёгкая газированная основа</td>
+                    <td><strong>18 сомони</strong></td>
+                    <td><button class="add-to-order" type="button">Добавить</button></td>
+                </tr>
+                <tr data-name="Домашний зелёный чай" data-price="12" data-category="drink">
+                    <td><img src="https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?w=800&q=80" alt="Домашний зелёный чай" class="food-img"></td>
+                    <td class="dish-name-cell"><span class="dish-link">Домашний зелёный чай</span><button type="button" class="favorite-button" aria-label="Добавить зелёный чай в избранное" title="В избранное">♡</button></td>
+                    <td>Нежный зелёный чай с лимоном, мятой и медом по желанию</td>
+                    <td><strong>12 сомони</strong></td>
+                    <td><button class="add-to-order" type="button">Добавить</button></td>
+                </tr>
+                <tr data-name="Тирамису" data-price="36" data-category="dessert">
+                    <td><img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=800&q=80" alt="Тирамису" class="food-img"></td>
+                    <td class="dish-name-cell"><span class="dish-link">Тирамису</span><button type="button" class="favorite-button" aria-label="Добавить тирамису в избранное" title="В избранное">♡</button></td>
+                    <td>Классический итальянский десерт с маскарпоне и какао</td>
+                    <td><strong>36 сомони</strong></td>
+                    <td><button class="add-to-order" type="button">Добавить</button></td>
+                </tr>
+                </tbody>
             </table>
+            <p id="menu-empty" class="menu-empty" hidden>По вашему запросу ничего не найдено. Попробуйте изменить поиск.</p>
             <a href="booking.html" class="btn">Забронировать столик онлайн &rarr;</a>
+        </section>
+        <section id="order" class="order-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow dark">Ваш выбор</p>
+                    <h2>Ваш заказ</h2>
+                </div>
+                <span id="order-count" class="menu-count" aria-live="polite">0 блюд</span>
+            </div>
+            <p id="order-empty" class="hint-text">Пока пусто — добавьте блюда из меню, чтобы рассчитать сумму.</p>
+            <ul id="order-items" class="order-items" aria-live="polite"></ul>
+            <div class="order-total">
+                <span>Итого</span>
+                <strong id="order-total">0 сомони</strong>
+            </div>
+            <div class="order-actions">
+                <button id="clear-order" class="order-secondary" type="button" disabled>Очистить заказ</button>
+                <button id="submit-order" class="order-submit" type="button" disabled>Подготовить заказ</button>
+            </div>
+            <p id="order-message" class="order-message" role="status" hidden></p>
         </section>
         <section>
             <h2>Наши Контакты</h2>
             <div class="contacts-box">
                 <p><strong>Адрес:</strong> ул. Урунхочаев</p>
-                <p><strong>Телефон:</strong> +992 92 000 00 00</p>
+                <p><strong>Телефон:</strong> <a href="tel:+992920000000">+992 92 000 00 00</a></p>
                 <p><strong>Часы работы:</strong> Каждый день с 10:00 до 23:00</p>
             </div>
         </section>
     </div>
+    <div class="music-controls">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Включить тёмный фон" aria-pressed="false">
+            <span aria-hidden="true">◐</span>
+        </button>
+        <button id="music-toggle" class="music-toggle" type="button" aria-label="Включить атмосферную музыку" aria-pressed="false">
+            <span class="music-icon" aria-hidden="true">♪</span>
+            <span class="music-label">Нежное пианино</span>
+        </button>
+    </div>
+    <a id="floating-cart" class="floating-cart" href="#order" aria-label="Перейти к заказу">
+        <span>Корзина</span>
+        <strong id="floating-cart-count">0</strong>
+    </a>
+    <button id="back-to-top" class="back-to-top" type="button" aria-label="Наверх">↑</button>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <footer><p>&copy; 2026 Ресторан "Вкусный Уголок". Все права защищены.</p></footer>
     <script>
         const menuSearch = document.getElementById('menu-search');
-        const menuRows = Array.from(document.querySelectorAll('#menu table tr')).slice(1);
+        const menuRows = Array.from(document.querySelectorAll('#menu tbody tr'));
+        const menuResults = document.getElementById('menu-results');
+        const menuEmpty = document.getElementById('menu-empty');
+        const orderItems = new Map();
+        const menuSort = document.getElementById('menu-sort');
+        const categoryFilters = Array.from(document.querySelectorAll('.category-filter'));
+        const floatingCartCount = document.getElementById('floating-cart-count');
+        const backToTop = document.getElementById('back-to-top');
+        const toast = document.getElementById('toast');
+        const musicToggle = document.getElementById('music-toggle');
+        const musicLabel = musicToggle.querySelector('.music-label');
+        const themeToggle = document.getElementById('theme-toggle');
+        let activeCategory = 'all';
+        let toastTimer;
+        let musicContext = null;
+        let musicMaster = null;
+        let musicChimeTimer = null;
+        let musicSources = [];
+        const orderList = document.getElementById('order-items');
+        const orderEmpty = document.getElementById('order-empty');
+        const orderCount = document.getElementById('order-count');
+        const navOrderCount = document.getElementById('nav-order-count');
+        const orderTotal = document.getElementById('order-total');
+        const clearOrderButton = document.getElementById('clear-order');
+        const submitOrderButton = document.getElementById('submit-order');
+        const orderMessage = document.getElementById('order-message');
+        const numberFormat = new Intl.NumberFormat('ru-RU');
 
-        menuSearch.addEventListener('input', () => {
-            const query = menuSearch.value.trim().toLowerCase();
+        function formatPrice(price) {
+            return `${numberFormat.format(price)} сомони`;
+        }
+
+        function formatDishCount(count) {
+            const lastTwoDigits = count % 100;
+            const lastDigit = count % 10;
+            const word = lastTwoDigits >= 11 && lastTwoDigits <= 14
+                ? 'блюд'
+                : lastDigit === 1
+                    ? 'блюдо'
+                    : lastDigit >= 2 && lastDigit <= 4
+                        ? 'блюда'
+                        : 'блюд';
+            return `${count} ${word}`;
+        }
+
+        function updateMenuResults() {
+            const query = menuSearch.value.trim().toLocaleLowerCase('ru');
+            let visibleCount = 0;
+
             menuRows.forEach((row) => {
-                row.hidden = !row.textContent.toLowerCase().includes(query);
+                const matchesSearch = row.textContent.toLocaleLowerCase('ru').includes(query);
+                const matchesCategory = activeCategory === 'all' || row.dataset.category === activeCategory;
+                const isVisible = matchesSearch && matchesCategory;
+                row.hidden = !isVisible;
+                if (isVisible) visibleCount += 1;
+            });
+
+            menuResults.textContent = query || activeCategory !== 'all'
+                ? `Найдено блюд: ${visibleCount}`
+                : `Показаны все ${menuRows.length} блюд`;
+            menuEmpty.hidden = visibleCount !== 0;
+        }
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('visible');
+            window.clearTimeout(toastTimer);
+            toastTimer = window.setTimeout(() => toast.classList.remove('visible'), 2200);
+        }
+
+        function saveOrder() {
+            const savedOrder = Array.from(orderItems, ([name, item]) => ({ name, ...item }));
+            localStorage.setItem('tastyCornerOrder', JSON.stringify(savedOrder));
+        }
+
+        function sortMenu() {
+            const tbody = document.querySelector('#menu tbody');
+            const rows = [...menuRows];
+            const sortType = menuSort.value;
+
+            if (sortType === 'price-asc') rows.sort((a, b) => Number(a.dataset.price) - Number(b.dataset.price));
+            if (sortType === 'price-desc') rows.sort((a, b) => Number(b.dataset.price) - Number(a.dataset.price));
+            if (sortType === 'name') rows.sort((a, b) => a.dataset.name.localeCompare(b.dataset.name, 'ru'));
+            rows.forEach((row) => tbody.append(row));
+            updateMenuResults();
+        }
+
+        function renderOrder() {
+            orderList.replaceChildren();
+            let totalQuantity = 0;
+            let totalPrice = 0;
+
+            orderItems.forEach((item, name) => {
+                totalQuantity += item.quantity;
+                totalPrice += item.price * item.quantity;
+
+                const listItem = document.createElement('li');
+                listItem.className = 'order-item';
+
+                const details = document.createElement('div');
+                details.className = 'order-item-details';
+                const title = document.createElement('strong');
+                title.textContent = name;
+                const price = document.createElement('span');
+                price.textContent = `${formatPrice(item.price)} за шт. · Итого: ${formatPrice(item.price * item.quantity)}`;
+                details.append(title, price);
+
+                const controls = document.createElement('div');
+                controls.className = 'quantity-controls';
+
+                const decreaseButton = document.createElement('button');
+                decreaseButton.type = 'button';
+                decreaseButton.className = 'quantity-button';
+                decreaseButton.textContent = '−';
+                decreaseButton.setAttribute('aria-label', `Уменьшить количество: ${name}`);
+                decreaseButton.addEventListener('click', () => changeQuantity(name, -1));
+
+                const quantity = document.createElement('span');
+                quantity.className = 'quantity-value';
+                quantity.textContent = String(item.quantity);
+                quantity.setAttribute('aria-label', 'Количество');
+
+                const increaseButton = document.createElement('button');
+                increaseButton.type = 'button';
+                increaseButton.className = 'quantity-button';
+                increaseButton.textContent = '+';
+                increaseButton.setAttribute('aria-label', `Увеличить количество: ${name}`);
+                increaseButton.addEventListener('click', () => changeQuantity(name, 1));
+
+                const removeButton = document.createElement('button');
+                removeButton.type = 'button';
+                removeButton.className = 'remove-item';
+                removeButton.textContent = 'Удалить';
+                removeButton.addEventListener('click', () => {
+                    orderItems.delete(name);
+                    renderOrder();
+                });
+
+                controls.append(decreaseButton, quantity, increaseButton, removeButton);
+                listItem.append(details, controls);
+                orderList.append(listItem);
+            });
+
+            orderCount.textContent = formatDishCount(totalQuantity);
+            navOrderCount.textContent = String(totalQuantity);
+            floatingCartCount.textContent = String(totalQuantity);
+            orderTotal.textContent = formatPrice(totalPrice);
+            orderEmpty.hidden = totalQuantity !== 0;
+            clearOrderButton.disabled = totalQuantity === 0;
+            submitOrderButton.disabled = totalQuantity === 0;
+            saveOrder();
+        }
+
+        function changeQuantity(name, change) {
+            const item = orderItems.get(name);
+            if (!item) return;
+
+            item.quantity += change;
+            if (item.quantity <= 0) orderItems.delete(name);
+            renderOrder();
+        }
+
+        menuRows.forEach((row) => {
+            row.querySelector('.add-to-order').addEventListener('click', () => {
+                const name = row.dataset.name;
+                const price = Number(row.dataset.price);
+                const item = orderItems.get(name);
+
+                if (item) item.quantity += 1;
+                else orderItems.set(name, { price, quantity: 1 });
+
+                orderMessage.hidden = true;
+                renderOrder();
+                showToast(`${name} добавлен в заказ`);
+            });
+
+            const favoriteButton = row.querySelector('.favorite-button');
+            favoriteButton.addEventListener('click', () => {
+                const name = row.dataset.name;
+                const isFavorite = favoriteButton.classList.toggle('active');
+                favoriteButton.textContent = isFavorite ? '♥' : '♡';
+                favoriteButton.setAttribute('aria-pressed', String(isFavorite));
+                const favorites = JSON.parse(localStorage.getItem('tastyCornerFavorites') || '[]');
+                const updatedFavorites = isFavorite
+                    ? [...new Set([...favorites, name])]
+                    : favorites.filter((item) => item !== name);
+                localStorage.setItem('tastyCornerFavorites', JSON.stringify(updatedFavorites));
+                showToast(isFavorite ? `${name} добавлен в избранное` : `${name} удалён из избранного`);
             });
         });
-        
+
+        menuSearch.addEventListener('input', updateMenuResults);
+        menuSort.addEventListener('change', sortMenu);
+        categoryFilters.forEach((button) => {
+            button.addEventListener('click', () => {
+                activeCategory = button.dataset.category;
+                categoryFilters.forEach((item) => item.classList.remove('active'));
+                button.classList.add('active');
+                updateMenuResults();
+            });
+        });
+        clearOrderButton.addEventListener('click', () => {
+            orderItems.clear();
+            orderMessage.hidden = true;
+            renderOrder();
+            showToast('Заказ очищен');
+        });
+        submitOrderButton.addEventListener('click', () => {
+            let totalPrice = 0;
+            orderItems.forEach((item) => {
+                totalPrice += item.price * item.quantity;
+            });
+            orderMessage.textContent = `Ваш заказ на ${formatPrice(totalPrice)} рассчитан. Для оформления позвоните нам: +992 92 000 00 00.`;
+            orderMessage.hidden = false;
+        });
+
+        try {
+            const savedOrder = JSON.parse(localStorage.getItem('tastyCornerOrder') || '[]');
+            savedOrder.forEach((item) => {
+                if (item.name && Number.isFinite(item.price) && item.quantity > 0) {
+                    orderItems.set(item.name, { price: item.price, quantity: item.quantity });
+                }
+            });
+
+            const favorites = JSON.parse(localStorage.getItem('tastyCornerFavorites') || '[]');
+            menuRows.forEach((row) => {
+                if (favorites.includes(row.dataset.name)) {
+                    const button = row.querySelector('.favorite-button');
+                    button.classList.add('active');
+                    button.textContent = '♥';
+                    button.setAttribute('aria-pressed', 'true');
+                }
+            });
+        } catch (error) {
+            localStorage.removeItem('tastyCornerOrder');
+            localStorage.removeItem('tastyCornerFavorites');
+        }
+
+        window.addEventListener('scroll', () => {
+            backToTop.classList.toggle('visible', window.scrollY > 600);
+        }, { passive: true });
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        function createAmbientMusic() {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return false;
+
+            musicContext = new AudioContextClass();
+            musicMaster = musicContext.createGain();
+            musicMaster.gain.value = 0.0001;
+            musicMaster.connect(musicContext.destination);
+            musicMaster.gain.exponentialRampToValueAtTime(0.12, musicContext.currentTime + 2);
+
+            const filter = musicContext.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.value = 1800;
+            filter.Q.value = 0.7;
+            filter.connect(musicMaster);
+
+            const chords = [
+                [261.63,329.63,392.00],
+                [293.66,369.99,440.00],
+                [246.94,311.13,369.99],
+                [220.00,261.63,329.63]
+            ];
+
+            let chordIndex = 0;
+            musicChimeTimer = window.setInterval(() => {
+                if (!musicContext || musicContext.state !== 'running') return;
+
+                const chord = chords[chordIndex % chords.length];
+                const oscillator = musicContext.createOscillator();
+                const gain = musicContext.createGain();
+                oscillator.type = 'sine';
+                oscillator.frequency.value = chord[Math.floor(Math.random() * chord.length)];
+                gain.gain.setValueAtTime(0.0001, musicContext.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.055, musicContext.currentTime + 0.12);
+                gain.gain.exponentialRampToValueAtTime(0.0001, musicContext.currentTime + 4);
+                oscillator.connect(gain);
+                gain.connect(musicMaster);
+                oscillator.start();
+                oscillator.stop(musicContext.currentTime + 4.2);
+                chordIndex += 1;
+            }, 3500);
+
+            return true;
+        }
+
+        async function startAmbientMusic() {
+            if (!musicContext) {
+                if (!createAmbientMusic()) {
+                    showToast('Музыка не поддерживается этим браузером');
+                    return;
+                }
+            }
+            await musicContext.resume();
+            musicToggle.setAttribute('aria-pressed', 'true');
+            musicToggle.setAttribute('aria-label', 'Выключить атмосферную музыку');
+            musicLabel.textContent = 'Нежное пианино';
+            localStorage.setItem('tastyCornerMusic', 'on');
+            showToast('Нежное пианино включено');
+        }
+
+        async function stopAmbientMusic() {
+            if (musicContext) {
+                musicMaster.gain.cancelScheduledValues(musicContext.currentTime);
+                musicMaster.gain.setValueAtTime(Math.max(musicMaster.gain.value, 0.0001), musicContext.currentTime);
+                musicMaster.gain.exponentialRampToValueAtTime(0.0001, musicContext.currentTime + 0.8);
+                window.clearInterval(musicChimeTimer);
+                musicChimeTimer = null;
+                window.setTimeout(async () => {
+                    musicSources.forEach((source) => {
+                        try { source.stop(); } catch (error) {}
+                    });
+                    musicSources = [];
+                    await musicContext.close();
+                    musicContext = null;
+                    musicMaster = null;
+                }, 850);
+            }
+
+            musicToggle.setAttribute('aria-pressed', 'false');
+            musicToggle.setAttribute('aria-label', 'Включить атмосферную музыку');
+            musicLabel.textContent = 'Нежное пианино';
+            localStorage.setItem('tastyCornerMusic', 'off');
+            showToast('Музыка выключена');
+        }
+
+        musicToggle.addEventListener('click', () => {
+            if (musicToggle.getAttribute('aria-pressed') === 'true') stopAmbientMusic();
+            else startAmbientMusic();
+        });
+
+        function applyTheme(theme) {
+            const isDark = theme === 'dark';
+            document.body.dataset.theme = isDark ? 'dark' : 'light';
+            themeToggle.setAttribute('aria-pressed', String(isDark));
+            themeToggle.setAttribute('aria-label', isDark ? 'Включить светлый фон' : 'Включить тёмный фон');
+            themeToggle.innerHTML = `<span aria-hidden="true">${isDark ? '☀' : '◐'}</span>`;
+            localStorage.setItem('tastyCornerTheme', isDark ? 'dark' : 'light');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const newTheme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+            applyTheme(newTheme);
+            showToast(newTheme === 'dark' ? 'Включён тёмный фон' : 'Включён светлый фон');
+        });
+
+        applyTheme(localStorage.getItem('tastyCornerTheme') === 'dark' ? 'dark' : 'light');
+
+        musicToggle.setAttribute('aria-pressed', 'false');
+        musicToggle.setAttribute('aria-label', 'Включить атмосферную музыку');
+        musicLabel.textContent = 'Нежное пианино';
+
+        if ('IntersectionObserver' in window) {
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
+        } else {
+            document.querySelectorAll('.reveal').forEach((element) => element.classList.add('visible'));
+        }
+
+        renderOrder();
     </script>
 </body>
 </html>

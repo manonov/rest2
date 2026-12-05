@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О ресторане — Вкусный Уголок</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <div class="top-announcement">
+        <span>Домашняя кухня с душой · с 10:00 до 23:00</span>
+        <a href="booking.html">Забронировать столик →</a>
+    </div>
+    <header class="hero about-hero">
+        <div class="hero-content">
+            <p class="eyebrow">Наша история</p>
+            <h1>Место, которое стало родным</h1>
+            <p>Мы создаём тёплую атмосферу и блюда, в которых чувствуется забота о каждом госте.</p>
+            <div class="hero-actions">
+                <a href="index.html" class="hero-button">Вернуться в меню</a>
+                <a href="booking.html" class="hero-secondary">Забронировать столик</a>
+            </div>
+        </div>
+    </header>
+    <nav>
+        <a href="index.html">Главная и Меню</a>
+        <a href="about.html" class="active">О ресторане</a>
+        <a href="booking.html">Бронь столика и Акции</a>
+    </nav>
+    <main class="container">
+        <section class="about-section reveal">
+            <div class="about-copy">
+                <p class="eyebrow dark">С любовью с первого дня</p>
+                <h2>Наша история</h2>
+                <p><strong>«Вкусный Уголок»</strong> начал свою историю более десяти лет назад как небольшое семейное кафе. Мы хотели создать место, куда можно прийти не только вкусно поесть, но и почувствовать уют дома.</p>
+                <p>С тех пор рецепты передавались из поколения в поколение, а каждое утро наши повара начинают с свежих продуктов и новых идей.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80" alt="Праздничный стол в ресторане" class="banner-img">
+                <div class="experience-badge"><strong>10+</strong><span>лет добра</span></div>
+            </div>
+        </section>
+
+        <section class="restaurant-stats reveal" aria-label="Числа ресторана">
+            <div><strong>10 лет</strong><span>рады гостям</span></div>
+            <div><strong>14</strong><span>блюд в меню</span></div>
+            <div><strong>7 дней</strong><span>работаем каждую неделю</span></div>
+        </section>
+
+        <section class="reveal">
+            <p class="eyebrow dark">То, что важно для нас</p>
+            <h2>Наши принципы</h2>
+            <div class="about-principles">
+                <article>
+                    <span class="principle-number">01</span>
+                    <h3>Свежесть</h3>
+                    <p>Мы выбираем качественные продукты и готовим блюда по-настоящему свежими каждый день.</p>
+                </article>
+                <article>
+                    <span class="principle-number">02</span>
+                    <h3>Гостеприимство</h3>
+                    <p>Для нас важно, чтобы каждый посетитель чувствовал внимание, комфорт и тепло.</p>
+                </article>
+                <article>
+                    <span class="principle-number">03</span>
+                    <h3>Вкус</h3>
+                    <p>Мы сохраняем домашние рецепты и бережно добавляем авторские акценты к классическим блюдам.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="reveal about-visit">
+            <div>
+                <p class="eyebrow dark">Будем рады видеть вас</p>
+                <h2>Приходите всей семьёй</h2>
+                <p>Уютный зал, внимательное обслуживание и вкусные блюда ждут вас каждый день с 10:00 до 23:00.</p>
+            </div>
+            <a href="booking.html" class="btn">Забронировать столик →</a>
+        </section>
+    </main>
+    <footer><p>&copy; 2026 Ресторан "Вкусный Уголок". Все права защищены.</p></footer>
+    <script>
+        if (localStorage.getItem('tastyCornerTheme') === 'dark') {
+            document.body.dataset.theme = 'dark';
+        }
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+        } else {
+            document.querySelectorAll('.reveal').forEach((element) => element.classList.add('visible'));
+        }
+    </script>
+</body>
+</html>
